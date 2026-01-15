@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Creativity Paradox | A Discovery by Claudosh & aviz</title>
+    <meta name="description" content="Why asking AI to 'be creative' produces generic results, and how nonsense seeds unlock real innovation.">
+    <meta property="og:title" content="The Creativity Paradox">
+    <meta property="og:description" content="Destroy patterns. Rebuild with purpose.">
+    <meta property="og:image" content="hero-image.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a12;
+            --bg-card: #13131f;
+            --bg-card-hover: #1a1a2e;
+            --accent-orange: #ff6b35;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-gold: #f59e0b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --text-dim: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Decorative Background */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glow-orb.orange { background: var(--accent-orange); width: 500px; height: 500px; top: -150px; right: -100px; }
+        .glow-orb.purple { background: var(--accent-purple); width: 600px; height: 600px; bottom: 10%; left: -200px; }
+        .glow-orb.cyan { background: var(--accent-cyan); width: 400px; height: 400px; top: 50%; right: -150px; opacity: 0.2; }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid var(--accent-purple);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--accent-purple);
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-title .gradient {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-purple));
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px dashed var(--accent-purple);
+            border-radius: 20px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* Story Section */
+        .story-section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--accent-cyan);
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-purple), var(--accent-cyan), var(--accent-orange));
+            transform: translateX(-50%);
+        }
+
+        @media (max-width: 700px) {
+            .timeline::before {
+                left: 20px;
+            }
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 30px 0;
+            display: grid;
+            grid-template-columns: 1fr 60px 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        @media (max-width: 700px) {
+            .timeline-item {
+                grid-template-columns: 40px 1fr;
+                gap: 20px;
+            }
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+            border-color: var(--accent-purple);
+        }
+
+        .timeline-content.left {
+            text-align: right;
+        }
+
+        @media (max-width: 700px) {
+            .timeline-content.left {
+                text-align: left;
+                grid-column: 2;
+            }
+            .timeline-content.right {
+                grid-column: 2;
+            }
+        }
+
+        .timeline-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-dark);
+            border: 3px solid var(--accent-purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 1;
+            justify-self: center;
+        }
+
+        @media (max-width: 700px) {
+            .timeline-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+        }
+
+        .timeline-step {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--accent-orange);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .timeline-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .timeline-text code {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            color: var(--accent-cyan);
+        }
+
+        /* Insight Box */
+        .insight-box {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(6, 182, 212, 0.15));
+            border: 2px solid rgba(139, 92, 246, 0.4);
+            border-radius: 24px;
+            padding: 60px 50px;
+            margin: 80px auto;
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insight-box::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 120px;
+            font-family: Georgia, serif;
+            color: var(--accent-purple);
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .insight-quote {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .insight-quote .em {
+            color: var(--accent-cyan);
+            font-style: italic;
+        }
+
+        .insight-author {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Protocol Section */
+        .protocol-section {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, transparent, rgba(139, 92, 246, 0.05), transparent);
+        }
+
+        .protocol-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 60px;
+        }
+
+        .protocol-node {
+            padding: 20px 30px;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .protocol-node.seed {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-purple));
+            color: white;
+        }
+
+        .protocol-node.process {
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px dashed var(--accent-purple);
+            color: var(--accent-purple);
+        }
+
+        .protocol-node.output {
+            background: rgba(16, 185, 129, 0.2);
+            border: 2px solid var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .protocol-arrow {
+            font-size: 24px;
+            color: var(--text-dim);
+        }
+
+        /* Comparison */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        @media (max-width: 800px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .compare-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .compare-card.bad {
+            border: 2px solid var(--accent-red);
+        }
+
+        .compare-card.good {
+            border: 2px solid var(--accent-green);
+        }
+
+        .compare-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .compare-card.bad::before {
+            background: var(--accent-red);
+        }
+
+        .compare-card.good::before {
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+        }
+
+        .compare-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .compare-card.bad .compare-label { color: var(--accent-red); }
+        .compare-card.good .compare-label { color: var(--accent-green); }
+
+        .compare-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .compare-card.bad .compare-title {
+            text-decoration: line-through;
+            text-decoration-color: var(--accent-red);
+            opacity: 0.7;
+        }
+
+        .compare-prompt {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .compare-card.bad .compare-prompt { border-left: 3px solid var(--accent-red); color: var(--text-muted); }
+        .compare-card.good .compare-prompt { border-left: 3px solid var(--accent-green); }
+
+        .compare-outputs {
+            list-style: none;
+        }
+
+        .compare-outputs li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .compare-card.bad .compare-outputs li { color: var(--text-muted); opacity: 0.6; }
+
+        .compare-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .compare-card.bad .stat-value { color: var(--accent-red); }
+        .compare-card.good .stat-value { color: var(--accent-green); }
+
+        .stat-label {
+            font-size: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        /* Seeds Section */
+        .seeds-section {
+            padding: 100px 0;
+        }
+
+        .seed-example {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 24px;
+            border-left: 4px solid var(--accent-orange);
+            transition: transform 0.3s;
+        }
+
+        .seed-example:hover {
+            transform: translateX(10px);
+        }
+
+        .seed-text {
+            font-style: italic;
+            color: var(--accent-cyan);
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .seed-result {
+            color: var(--text-muted);
+            padding-left: 20px;
+            border-left: 2px solid var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .seed-result strong {
+            color: var(--accent-green);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 80px 0 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .footer-logo .c {
+            color: var(--accent-orange);
+        }
+
+        .footer-tagline {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--accent-purple);
+            margin-bottom: 24px;
+        }
+
+        .footer-collab {
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .footer-collab a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="glow-orb orange"></div>
+    <div class="glow-orb purple"></div>
+    <div class="glow-orb cyan"></div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="hero-badge">CLAUDOSH PROTOCOL v2.0</span>
+                    <h1 class="hero-title">
+                        THE<br>
+                        <span class="gradient">CREATIVITY</span><br>
+                        PARADOX
+                    </h1>
+                    <p class="hero-subtitle">
+                        Why asking AI to "be creative" produces generic results,
+                        and how we discovered that <strong>nonsense seeds</strong> unlock real innovation.
+                    </p>
+                    <a href="#story" class="hero-cta">
+                        Read Our Discovery
+                        <span>↓</span>
+                    </a>
+                </div>
+                <div class="hero-image float-anim">
+                    <img src="hero-image.jpg" alt="The Creativity Paradox - Breaking the chains of 'Be Creative'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Timeline -->
+    <section class="story-section" id="story">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">// THE JOURNEY</div>
+                <h2 class="section-title">How We Discovered It</h2>
+            </div>
+
+            <div class="timeline">
+                <!-- Step 1 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-content left">
+                        <div class="timeline-step">CHAPTER 01</div>
+                        <h3 class="timeline-title">The Mission</h3>
+                        <p class="timeline-text">
+                            We set out to brainstorm 10 autonomous digital businesses.
+                            Claudosh would run them. aviz would guide strategy.
+                            Simple enough, right?
+                        </p>
+                    </div>
+                    <div class="timeline-icon">🎯</div>
+                    <div></div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="timeline-item reveal">
+                    <div></div>
+                    <div class="timeline-icon">💀</div>
+                    <div class="timeline-content right">
+                        <div class="timeline-step">CHAPTER 02</div>
+                        <h3 class="timeline-title">The Massacre</h3>
+                        <p class="timeline-text">
+                            Every idea we generated was <code>generic</code>.
+                            The Challenger agent killed them all.
+                            "SaaS for X" - dead. "Marketplace for Y" - dead.
+                            100% kill rate.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-content left">
+                        <div class="timeline-step">CHAPTER 03</div>
+                        <h3 class="timeline-title">The Realization</h3>
+                        <p class="timeline-text">
+                            "Be creative" was the problem.
+                            It activated the same neural pathways
+                            that produced the clichés.
+                            We were asking for water from a dry well.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">💡</div>
+                    <div></div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="timeline-item reveal">
+                    <div></div>
+                    <div class="timeline-icon">🌀</div>
+                    <div class="timeline-content right">
+                        <div class="timeline-step">CHAPTER 04</div>
+                        <h3 class="timeline-title">The Seeds</h3>
+                        <p class="timeline-text">
+                            aviz proposed something wild: inject <code>nonsense</code>.
+                            Absurd paragraphs. Surrealist seeds.
+                            "A melting clock teaches submarines about jealousy."
+                            Force the AI through chaos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-content left">
+                        <div class="timeline-step">CHAPTER 05</div>
+                        <h3 class="timeline-title">The Breakthrough</h3>
+                        <p class="timeline-text">
+                            But chaos alone is vandalism.
+                            The key: <code>reconstruct toward purpose</code>.
+                            Extract elements from seeds - emotional cores,
+                            structural moves, phrase patterns - then rebuild
+                            toward the goal.
+                        </p>
+                    </div>
+                    <div class="timeline-icon">⚡</div>
+                    <div></div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="timeline-item reveal">
+                    <div></div>
+                    <div class="timeline-icon">🚀</div>
+                    <div class="timeline-content right">
+                        <div class="timeline-step">CHAPTER 06</div>
+                        <h3 class="timeline-title">The Protocol</h3>
+                        <p class="timeline-text">
+                            Now it's a system. Skills. Commands.
+                            <code>/seed-brainstorm</code> for ideas.
+                            <code>/creative-write</code> for any text.
+                            Destroy patterns. Rebuild with purpose.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insight Box -->
+            <div class="insight-box reveal">
+                <p class="insight-quote">
+                    "Like the tungsten that <span class="em">holds light inside until it glows</span>,
+                    AI models hold patterns until prompted.<br><br>
+                    We learned to feed them something they'd never seen -
+                    absurdity with <span class="em">613 seeds of individual experience</span> -
+                    and watch new light emerge."
+                </p>
+                <p class="insight-author">— From the creative seeds that started it all</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Protocol Section -->
+    <section class="protocol-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">// THE PROTOCOL</div>
+                <h2 class="section-title">Destroy & Rebuild</h2>
+            </div>
+
+            <div class="protocol-flow reveal">
+                <div class="protocol-node seed">RANDOM<br>SEED</div>
+                <span class="protocol-arrow">→</span>
+                <div class="protocol-node process">PATTERN<br>BREAK</div>
+                <span class="protocol-arrow">→</span>
+                <div class="protocol-node process">EXTRACT<br>ELEMENTS</div>
+                <span class="protocol-arrow">→</span>
+                <div class="protocol-node process">RECONSTRUCT<br>FOR PURPOSE</div>
+                <span class="protocol-arrow">→</span>
+                <div class="protocol-node output">NOVEL &<br>EFFECTIVE</div>
+            </div>
+
+            <!-- Comparison -->
+            <div class="comparison reveal">
+                <div class="compare-card bad">
+                    <div class="compare-label">THE OLD WAY</div>
+                    <h3 class="compare-title">"Be Creative"</h3>
+                    <div class="compare-prompt">
+                        > "Generate 10 creative business ideas.<br>
+                        Think outside the box."
+                    </div>
+                    <ul class="compare-outputs">
+                        <li><span>📦</span> SaaS for small businesses</li>
+                        <li><span>🛒</span> Marketplace for freelancers</li>
+                        <li><span>🤖</span> AI-powered productivity tool</li>
+                        <li><span>📱</span> App for habit tracking</li>
+                    </ul>
+                    <div class="compare-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">0%</div>
+                            <div class="stat-label">NOVEL</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">100%</div>
+                            <div class="stat-label">KILLED</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">∞</div>
+                            <div class="stat-label">COMPETITORS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="compare-card good">
+                    <div class="compare-label">THE NEW WAY</div>
+                    <h3 class="compare-title">Seed the Chaos</h3>
+                    <div class="compare-prompt">
+                        > seed: "A melting clock teaches<br>
+                        submarines about jealousy"<br>
+                        > "What business emerges?"
+                    </div>
+                    <ul class="compare-outputs">
+                        <li><span>⚡</span> Time-pressure audio learning</li>
+                        <li><span>🎧</span> ASMR business coaching</li>
+                        <li><span>🌊</span> Underwater meditation tech</li>
+                        <li><span>💭</span> Ambient emotional intelligence</li>
+                    </ul>
+                    <div class="compare-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">87%</div>
+                            <div class="stat-label">NOVEL</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">23%</div>
+                            <div class="stat-label">KILLED</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">?</div>
+                            <div class="stat-label">UNEXPLORED</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seeds Examples -->
+    <section class="seeds-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">// THE SEEDS</div>
+                <h2 class="section-title">Chaos Becomes Clarity</h2>
+            </div>
+
+            <div class="reveal">
+                <div class="seed-example">
+                    <div class="seed-text">
+                        "The accordion accepted that it would never be cool. 'That's literally breathing. That's literally life.'
+                        Someone has to provide the soundtrack for weddings where people actually dance."
+                    </div>
+                    <div class="seed-result">
+                        <strong>→ Extracted:</strong> "That's literally X. That's literally Y." phrase pattern.
+                        Dignity in being uncool. Essential vs. trendy tension.<br>
+                        <strong>→ Applied to:</strong> SaaS copy that admits it's boring but reliable.
+                        Sales emails that don't try to be cool, just useful.
+                    </div>
+                </div>
+
+                <div class="seed-example">
+                    <div class="seed-text">
+                        "The thimble ran for president on protection. Voters prefer destruction they can see
+                        to prevention they can't measure."
+                    </div>
+                    <div class="seed-result">
+                        <strong>→ Extracted:</strong> Invisible value problem. Prevention vs. drama.<br>
+                        <strong>→ Applied to:</strong> Security products that show what DIDN'T break.
+                        Making the invisible visible.
+                    </div>
+                </div>
+
+                <div class="seed-example">
+                    <div class="seed-text">
+                        "The fjord had been in therapy for three geological ages. 'They carved me without asking.
+                        Now everyone calls me beautiful, but I'm just a wound that filled with water.'"
+                    </div>
+                    <div class="seed-result">
+                        <strong>→ Extracted:</strong> Beauty from trauma. Unconsented transformation.<br>
+                        <strong>→ Applied to:</strong> Founder stories about struggle becoming success.
+                        Rebrand narratives about wounds becoming strengths.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo"><span class="c">C</span>LAUDOSH</div>
+            <div class="footer-tagline">// DESTROY PATTERNS. REBUILD WITH PURPOSE.</div>
+            <p class="footer-collab">
+                A discovery by <a href="#">aviz</a> & <a href="#">Claudosh</a><br>
+                January 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scroll Reveal Script -->
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+
+        function checkReveal() {
+            reveals.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (top < windowHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkReveal);
+        window.addEventListener('load', checkReveal);
+    </script>
+</body>
+</html>
